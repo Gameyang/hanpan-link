@@ -1,9 +1,9 @@
 {
   "artifactManifestVersion": 1,
   "artifactHash": "384644a74974a863dde4109abe010c7ec401f990b3fc5535bbc53d70999ba940",
-  "sourceSha": "90c697c2935c0079a96f62c51e5d091c6ac6674f",
+  "sourceSha": "54ab7232a965f5c8e044069d3d676b482b2cb011",
   "sourceBranch": "main",
-  "engineSha": "32bba29229218e09708b9c792eed4434a29aacf3",
+  "engineSha": "1b3956e2235392f540c96c242d9f8670168fa935",
   "engineContentHash": "b92a52de48cfa97378bbcfca0ed3d8822830ed4a7595cdc300f40352fbfb7c30",
-  "builtAt": "2026-11-20T23:18:35.605Z"
+  "builtAt": "2026-11-24T01:22:39.972Z"
 }
