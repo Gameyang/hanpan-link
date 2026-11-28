@@ -1,0 +1,30 @@
+import{f as re}from"./timer-display-q999qslq.js";/* empty css             */import{_ as ae}from"./preload-helper-PPVm8Dsz.js";const ie=`<div class="timer" data-room-timer aria-label="동기화된 타이머" hidden>\r
+  <div class="timer-header"><span data-room-role></span><span data-room-phase role="status"></span></div>\r
+  <time class="timer-time" data-room-time aria-label="남은 시간">05:00</time>\r
+  <div class="timer-controls" data-room-controls hidden>\r
+    <button class="button primary" data-room-toggle type="button" disabled>시작</button>\r
+    <button class="button secondary" data-room-reset type="button" disabled>초기화</button>\r
+  </div>\r
+</div>\r
+<details class="room-settings">\r
+  <summary>방 설정</summary>\r
+  <p data-room-connection role="status">연결 확인 중</p>\r
+  <div data-room-entry hidden>\r
+    <button class="button primary" data-room-create type="button" hidden>방 만들기</button>\r
+    <form class="room-join">\r
+      <label>\r
+        6자리 방 코드\r
+        <input name="code" size="8" maxlength="6" pattern="[0-9A-Fa-f]{6}" required\r
+          autocapitalize="characters" autocomplete="off" spellcheck="false">\r
+      </label>\r
+      <button class="button primary" type="submit">입장</button>\r
+    </form>\r
+  </div>\r
+  <div class="room-invite" data-room-invite hidden>\r
+    <p>같은 Wi-Fi에서 QR을 스캔하거나 방 코드를 입력하세요.</p>\r
+    <p>방 코드 <strong class="room-code" data-room-invite-code></strong></p>\r
+    <img width="240" height="240" alt="게임 방 입장 QR 코드">\r
+    <a>초대 링크 열기</a>\r
+  </div>\r
+</details>\r
+`;class P extends Error{constructor(b){super("HTTP "+b),this.status=b}status}function se(n,{api:b="../api/",storageKey:V="room",expanded:W=!1,onRoomChange:x,invitePath:_}={}){n.innerHTML=ie;const I=n.querySelector("[data-room-entry]"),T=n.querySelector("[data-room-create]"),E=n.querySelector(".room-join"),J=E.querySelector("input"),U=E.querySelector("button"),u=n.querySelector(".room-settings"),s=n.querySelector("[data-room-connection]"),A=n.querySelector("[data-room-timer]"),K=n.querySelector("[data-room-role]"),Q=n.querySelector("[data-room-time]"),z=n.querySelector("[data-room-phase]"),N=n.querySelector("[data-room-controls]"),v=n.querySelector("[data-room-toggle]"),B=n.querySelector("[data-room-reset]"),m=n.querySelector("[data-room-invite]"),X=m.querySelector("[data-room-invite-code]"),Y=m.querySelector("img"),Z=m.querySelector("a");u.open=W;const a=new AbortController,g={signal:a.signal},w=new URL(location.href),S=e=>V+":"+e;let o=w.searchParams.get("room"),d=o?sessionStorage.getItem(S(o)):null,c,R=0,D=-1/0,f=!1,q=!1,F;async function y(e,t="GET",r=!1){const i=await fetch(b+e,{method:t,headers:r&&d?{Authorization:"Bearer "+d}:void 0,signal:AbortSignal.any([a.signal,AbortSignal.timeout(3e3)])});if(!i.ok)throw new P(i.status);return i.json()}function p(){if(v.disabled=B.disabled=q||!f,!c)return;const e=c.deadline===null?c.remainingMs:Math.max(0,c.deadline-(performance.now()+R)),t=re(e);Q.textContent!==t&&(Q.textContent=t);const r=e===0?"ended":c.phase,i={ready:"시작 대기",running:"진행 중",paused:"일시정지",ended:"시간 종료"}[r];z.textContent!==i&&(z.textContent=i);const l={ready:"시작",running:"일시정지",paused:"계속",ended:"다시 시작"}[r];v.textContent!==l&&(v.textContent=l)}function k(e){return"rooms/"+encodeURIComponent(e)}async function G(e){const t=o;if(!t)return;let{joinUrl:r,qr:i}=e;if(_)try{const l=new URL(_,r);l.searchParams.set("room",t);const{default:h}=await ae(async()=>{const{default:ne}=await import("./browser-CqDbEFy1.js").then(oe=>oe.b);return{default:ne}},[],import.meta.url);i=await h.toDataURL(l.href,{width:240}),r=l.href}catch{}a.signal.aborted||o!==t||(X.textContent=e.code,Y.src=i,Z.href=r,m.hidden=!1,u.open=!0)}async function M(e){const t=o;if(!t)return;const r=performance.now(),i=e?k(t)+"/"+e:k(t),l=await y(i,e?"POST":"GET",!!e);if(a.signal.aborted||o!==t)return;const h=(r+performance.now())/2;h>D&&(R=l.serverTime-h,D=h),(!c||l.revision>=c.revision)&&(c=l),f=!0,s.textContent!=="연결됨"&&(s.textContent="연결됨"),A.hidden=!1,p()}async function O(){try{await M()}catch(e){if(a.signal.aborted)return;if(f=!1,e instanceof P&&e.status===404){o&&sessionStorage.removeItem(S(o)),j(null,null),s.textContent="방이 없거나 종료되었습니다. 새 QR이나 방 코드를 확인하세요.",A.hidden=m.hidden=!0,I.hidden=!1,u.open=!0,x?.(!1);return}s.textContent="연결이 끊겼습니다. 다시 연결 중",u.open=!0,p()}a.signal.aborted||(F=window.setTimeout(O,500))}async function $(e){try{const t=await y(k(e)+"/invite","GET",!0);!a.signal.aborted&&o===e&&await G(t)}catch{}}function L(e){x?.(!0),K.textContent=d?"호스트":"참가자",N.hidden=!d,I.hidden=!0,s.textContent="연결 확인 중",e?G(e):d&&o&&$(o),O()}function j(e,t){o=e,d=t,c=void 0,f=!1,e?w.searchParams.set("room",e):w.searchParams.delete("room"),history.replaceState(null,"",w)}async function H(e){if(q||!f)return;const t=o;q=!0,p();try{await M(e)}catch{o===t&&(s.textContent="타이머 조작을 완료하지 못했습니다.")}finally{q=!1,p()}}v.addEventListener("click",()=>{const e=c?.deadline;H(e!=null&&e>performance.now()+R?"pause":"start")},g),B.addEventListener("click",()=>{H("reset")},g);function C(e){T.disabled=U.disabled=e}T.addEventListener("click",async()=>{C(!0);try{const e=await y("rooms","POST");if(a.signal.aborted)return;sessionStorage.setItem(S(e.id),e.key),j(e.id,e.key),L(e)}catch{s.textContent="방을 만들지 못했습니다. 다시 시도하세요."}finally{C(!1)}},g),E.addEventListener("submit",async e=>{if(e.preventDefault(),!U.disabled){C(!0);try{const t=J.value.toUpperCase(),r=await y("join/"+encodeURIComponent(t));if(a.signal.aborted)return;j(r.id,sessionStorage.getItem(S(r.id))),L()}catch(t){s.textContent=t instanceof P&&t.status===404?"해당 방을 찾을 수 없습니다. 방 코드를 확인하세요.":"방에 입장하지 못했습니다. 다시 시도하세요."}finally{C(!1)}}},g);async function ee(){let e;try{e=(await y("host")).host}catch{s.textContent="공용 타이머 서버에 연결할 수 없습니다.",u.open=!0,x?.(!1);return}if(!a.signal.aborted){if(T.hidden=!e,!o){I.hidden=!1,s.textContent=e?"방을 만들거나 방 코드로 입장하세요.":"QR을 스캔하거나 방 코드로 입장하세요.";return}L()}}const te=window.setInterval(p,50);return ee(),()=>{a.abort(),window.clearInterval(te),window.clearTimeout(F)}}const ce=document.querySelector("[data-standalone-room]");se(ce,{expanded:!0});

@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="한판링크의 날짜별 개발 이야기와 작동하는 시안을 살펴보세요.">
     <title>개발 페이지 · 한판링크</title>
-    <script type="module" crossorigin src="../assets/index-B9pOXcSy.js"></script>
+    <script type="module" crossorigin src="../assets/index-BPfC_JZ8.js"></script>
     <link rel="modulepreload" crossorigin href="../assets/timer-display-q999qslq.js">
-    <link rel="stylesheet" crossorigin href="../assets/site-DiZa-692.css">
+    <link rel="modulepreload" crossorigin href="../assets/preload-helper-PPVm8Dsz.js">
+    <link rel="modulepreload" crossorigin href="../assets/timer-CRajlB0m.js">
+    <link rel="stylesheet" crossorigin href="../assets/site-5zoaNTXN.css">
   </head>
   <body>
     <a class="skip-link" href="#main">본문 바로가기</a>
@@ -18,12 +20,6 @@
       </div>
     </header>
     <div class="journal-shell">
-      <aside class="journal-sidebar">
-        <nav aria-labelledby="archive-title">
-          <h2 id="archive-title">개발 기록</h2>
-          <ul id="archive"></ul>
-        </nav>
-      </aside>
       <main id="main" class="journal-main">
         <article id="entry" aria-busy="true">
           <time id="entry-date" class="eyebrow" hidden></time>
@@ -31,25 +27,32 @@
         </article>
         <noscript>개발 기록과 체험을 열려면 JavaScript를 켜 주세요.</noscript>
       </main>
-      <aside class="contents-sidebar" id="contents-sidebar" hidden>
-        <nav aria-labelledby="contents-title">
+      <aside class="journal-sidebar" aria-label="개발 기록 탐색">
+        <nav class="design-calendar" aria-label="날짜별 개발 기록" hidden>
+          <div class="calendar-heading">
+            <h2 id="calendar-month" aria-live="polite"></h2>
+            <div class="calendar-controls">
+              <button id="calendar-previous" type="button" aria-label="이전 달">‹</button>
+              <button id="calendar-next" type="button" aria-label="다음 달">›</button>
+            </div>
+          </div>
+          <table class="calendar-grid" aria-labelledby="calendar-month">
+            <thead>
+              <tr><th scope="col">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th></tr>
+            </thead>
+            <tbody id="calendar-days"></tbody>
+          </table>
+          <ul id="calendar-posts" class="journal-links calendar-posts" aria-label="선택한 날짜의 글" hidden></ul>
+        </nav>
+        <nav id="undated-posts" aria-labelledby="undated-title" hidden>
+          <h2 id="undated-title">날짜 미지정 기록</h2>
+          <ul class="journal-links"></ul>
+        </nav>
+        <nav class="contents-sidebar" id="contents-sidebar" aria-labelledby="contents-title" hidden>
           <h2 id="contents-title">이 글의 목차</h2>
-          <ul id="contents"></ul>
+          <ul id="contents" class="journal-links"></ul>
         </nav>
       </aside>
     </div>
-    <template id="timer-template">
-      <section class="timer" aria-label="공용 타이머 체험">
-        <div class="timer-header">
-          <span>공용 타이머</span>
-          <span role="status" data-timer-status>시작 대기</span>
-        </div>
-        <output class="timer-time" role="timer" aria-label="남은 시간" data-timer-time>05:00</output>
-        <div class="timer-controls">
-          <button type="button" class="button primary" data-timer-toggle>시작</button>
-          <button type="button" class="button secondary" data-timer-reset>초기화</button>
-        </div>
-      </section>
-    </template>
   </body>
 </html>

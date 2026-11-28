@@ -1,0 +1,1 @@
+import"./timer-display-q999qslq.js";/* empty css             */import{m as o}from"./timer-CRajlB0m.js";const r=document.querySelector("#solo-timer");document.querySelector("#game-room");let t=o(r);window.addEventListener("pagehide",e=>{e.persisted||t()});
